@@ -96,7 +96,7 @@ func (s *Service) Claim(queueName, worker string, now time.Time) (Job, error) {
 	s.reapExpiredLocked(now)
 	ready := make([]Job, 0)
 	for _, job := range s.jobs {
-		if job.Queue == queueName && job.State == "queued" && !job.AvailableAt.After(now) {
+		if job.Queue == queueName && job.State == "queued" {
 			ready = append(ready, job)
 		}
 	}
