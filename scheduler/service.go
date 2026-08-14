@@ -141,6 +141,7 @@ func (s *Service) Heartbeat(id, token string, now time.Time, extension time.Dura
 	}
 	job.LeaseExpiresAt = base.Add(extension)
 	job.UpdatedAt = now
+	s.jobs[id] = job
 	s.recordLocked(job.Queue, id, "heartbeat", now)
 	return cloneJob(job), nil
 }
