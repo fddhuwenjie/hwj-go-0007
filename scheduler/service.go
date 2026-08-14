@@ -191,7 +191,6 @@ func (s *Service) Fail(id, token string, now time.Time, retryDelay time.Duration
 		job.State = "queued"
 		job.AvailableAt = now.Add(retryDelay)
 	}
-	clearLease(&job)
 	job.UpdatedAt = now
 	s.jobs[id] = job
 	s.recordLocked(job.Queue, id, "failed", now)
