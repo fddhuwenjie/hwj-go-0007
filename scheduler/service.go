@@ -216,6 +216,7 @@ func (s *Service) Cancel(id string, now time.Time) (Job, error) {
 	clearLease(&job)
 	job.UpdatedAt = now
 	s.jobs[id] = job
+	delete(s.keys, job.Queue+"\x00"+job.IdempotencyKey)
 	s.recordLocked(job.Queue, id, "cancelled", now)
 	return cloneJob(job), nil
 }
