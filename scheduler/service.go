@@ -233,7 +233,7 @@ func (s *Service) reapExpiredLocked(now time.Time) int {
 			continue
 		}
 		queue := s.queues[job.Queue]
-		if job.Attempts >= queue.MaxAttempts {
+		if job.Attempts > queue.MaxAttempts {
 			job.State = "failed"
 		} else {
 			job.State = "queued"
